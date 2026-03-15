@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>i'll be back soon xoxo</title>
+    <link rel="icon" type="image/gif"
+      href="https://static.vecteezy.com/system/resources/previews/066/118/872/non_2x/woodstock-and-hearts-free-vector.jpg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Patrick+Hand&family=Nunito:wght@400;700;900&display=swap"
+      rel="stylesheet">
+
+    <!-- Preload key assets for faster rendering -->
+    <link rel="preload" as="image" href="https://pngimg.com/d/snoopy_PNG13.png">
+    <link rel="preload" as="image"
+      href="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUybW1jajRjOXNnbGdvbWtnNGhkMzN6eDVxOWdvcmR4eWcxNWx0N3dweiZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/aRa1lqJvanjh7tfJu4/source.gif">
+    <link rel="preload" as="image"
+      href="https://static.vecteezy.com/system/resources/previews/009/383/935/non_2x/hand-drawn-clouds-clipart-design-illustration-free-png.png">
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <!-- Day/Night layers -->
+    <div id="stars" aria-hidden="true"></div>
+
+    <!-- floating clouds layer (day only) -->
+    <div id="clouds" class="day-only" aria-hidden="true"></div>
+
+    <!-- floating hearts layer -->
+    <div id="fx-layer" aria-hidden="true"></div>
+
+    <main class="wrap">
+      <header class="hero">
+        <div class="badge">🌁</div>
+        <h1>days until im back <span class="header-emoji">😽🫶</span></h1>
+        <p class="sub">
+          not long (again) until we're back together &lt;3
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="timer">
+          <div class="tbox">
+            <div class="num" id="days">0</div>
+            <div class="label">days</div>
+          </div>
+          <div class="tbox">
+            <div class="num" id="hours">0</div>
+            <div class="label">hours</div>
+          </div>
+          <div class="tbox">
+            <div class="num" id="minutes">0</div>
+            <div class="label">minutes</div>
+          </div>
+          <div class="tbox">
+            <div class="num" id="seconds">0</div>
+            <div class="label">seconds</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="progressText">progress</span>
+            <span class="muted" id="progressPct">0%</span>
+          </div>
+          <div class="bar-container">
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="bar-fill" id="barFill"></div>
+            </div>
+            <div id="woodstock" class="bar-icon woodstock">
+              <img
+                src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUybW1jajRjOXNnbGdvbWtnNGhkMzN6eDVxOWdvcmR4eWcxNWx0N3dweiZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/aRa1lqJvanjh7tfJu4/source.gif"
+                alt="Woodstock">
+            </div>
+            <div id="snoopy" class="bar-icon snoopy">
+              <img src="https://pngimg.com/d/snoopy_PNG13.png" alt="Snoopy">
+            </div>
+          </div>
+          <p class="tiny muted" id="statusLine"></p>
+        </div>
+      </section>
+
+      <section class="card messages">
+        <div class="messages-head">
+          <h2>daily little notes</h2>
+        </div>
+
+        <p class="muted tiny">
+          a little something to brighten up your day ♡
+        </p>
+
+        <div id="messageList" class="message-list" aria-live="polite"></div>
+      </section>
+
+      <footer class="footer muted tiny">
+        made with love ♡
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+
+  </body>
+
+</html>

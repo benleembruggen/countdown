@@ -1,0 +1,601 @@
+:root {
+  --bg-sky: #a7cfe9;
+  --bg-night: #1a1a2e; /* Snoopy Night Blue */
+  --doghouse-red: #e62b1e;
+  --woodstock-yellow: #f9d80c;
+  --ink: #000000;
+  --muted: #4a4a4a;
+  --card: #ffffff;
+  --stroke: #000000;
+  --accent: var(--doghouse-red);
+  --accent-light: #ff4d3d;
+  --accent2: var(--woodstock-yellow);
+  --shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 6px 6px 0px rgba(0, 0, 0, 0.25);
+  --transition: all 0.2s ease-in-out;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--bg-sky);
+  transition: background-color 2s ease;
+  font-family: 'Nunito', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+body.night-mode {
+  background-color: var(--bg-night);
+  color: #fff;
+}
+
+/* Visibility toggles */
+.day-only {
+  display: block;
+}
+.night-only {
+  display: none;
+}
+body.night-mode .day-only {
+  display: none;
+}
+body.night-mode .night-only {
+  display: block;
+}
+
+/* Night Sky: Stars */
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+body.night-mode #stars {
+  opacity: 1;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  /* Combine twinkling and a slow drifting animation */
+  animation:
+    twinkling var(--dur, 3s) infinite ease-in-out,
+    drift var(--drift-dur, 20s) infinite linear;
+}
+
+@keyframes twinkling {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--dx, 20px), var(--dy, 10px));
+  }
+}
+
+.messages > p {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 18px;
+  margin-top: -4px;
+}
+
+/* Shooting Stars */
+.shooting-star {
+  position: fixed;
+  top: var(--y);
+  left: var(--x);
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transform: rotate(var(--angle));
+  animation: shoot var(--dur, 2s) ease-out forwards;
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateX(0) scaleX(0.1);
+  }
+  30% {
+    transform: rotate(var(--angle)) translateX(200px) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(600px) scaleX(1);
+  }
+}
+
+#clouds {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1; /* Behind the content */
+  opacity: 0.6;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  background-image: url('https://static.vecteezy.com/system/resources/previews/009/383/935/non_2x/hand-drawn-clouds-clipart-design-illustration-free-png.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 250px;
+  height: 150px;
+  animation: floatCloud linear infinite;
+}
+
+@keyframes floatCloud {
+  from {
+    transform: translateX(110vw);
+  }
+  to {
+    transform: translateX(-20vw);
+  }
+}
+
+#fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+
+.wrap {
+  width: min(920px, 92vw);
+  margin: 28px auto 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero {
+  text-align: center;
+  padding: 10px 10px 0px; /* Reduced bottom padding */
+}
+
+.badge {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--doghouse-red);
+  box-shadow: var(--shadow);
+  border: 3px solid var(--stroke);
+  font-size: 34px;
+  transition: var(--transition);
+}
+
+.hero:hover .badge {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+h1 {
+  margin: 0 0 24px 0; /* Increased margin to push sub-text down */
+  font-family: 'Londrina Solid', cursive;
+  font-weight: 400; /* Regular is bold enough for Londrina Solid */
+  font-size: clamp(32px, 8vw, 64px);
+  letter-spacing: 1px;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--doghouse-red);
+  display: inline-block;
+  padding: 12px 24px;
+  border: 4px solid var(--stroke);
+  box-shadow: 6px 6px 0 var(--stroke);
+  transform: rotate(-1.5deg);
+  /* The outline style as seen in Peanuts title */
+  -webkit-text-stroke: 1.5px var(--stroke);
+}
+
+.header-emoji {
+  font-size: 0.7em;
+  display: inline-block;
+  margin-left: 8px;
+  transform: translateY(-4px); /* Nudge up as requested */
+}
+
+.sub {
+  display: block;
+  margin: 0;
+  font-family: 'Patrick Hand', cursive;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 400;
+  transform: rotate(1deg);
+}
+
+h2 {
+  margin: 0;
+  font-family: 'Londrina Solid', cursive;
+  font-size: 36px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--doghouse-red);
+}
+
+.card {
+  background: var(--card);
+  border: 3px solid var(--stroke);
+  border-radius: 0px; /* Sharp corners for comic panels */
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translate(-2px, -2px);
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.tbox {
+  border-radius: 0px;
+  border: 3px solid var(--stroke);
+  background: #fff;
+  padding: 16px 12px;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+}
+
+.tbox:hover {
+  background: var(--bg-sky);
+  transform: translateY(-2px);
+}
+
+.num {
+  font-family: 'Londrina Solid', cursive;
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 400;
+  letter-spacing: 0px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.label {
+  font-family: 'Patrick Hand', cursive;
+  color: var(--ink);
+  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.progress-wrap {
+  margin-top: 24px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-top span {
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.bar-container {
+  position: relative;
+  padding-top: 70px; /* Increased by 20px to move the whole block down */
+  margin-bottom: 5px;
+}
+
+.bar {
+  width: 100%;
+  height: 20px;
+  background: #fff;
+  border: 3px solid var(--stroke);
+  overflow: visible; /* Important: let icons sit on top */
+  position: relative;
+}
+
+.bar-icon {
+  position: absolute;
+  pointer-events: auto; /* Enable clicking */
+  cursor: pointer;
+  z-index: 10;
+  transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bar-icon img {
+  display: block;
+  object-fit: contain;
+}
+
+.woodstock {
+  top: -10px; /* Moved down a smidge more */
+  transform: translate(-70%, 0); /* Moved slightly right from the previous -85% offset */
+  z-index: 12; /* Sit above Snoopy */
+}
+
+.woodstock img {
+  height: 80px;
+}
+
+.snoopy {
+  right: -10px;
+  top: -5px; /* Moved down by 20px (from -25px) */
+}
+
+.snoopy img {
+  height: 70px;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--doghouse-red);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  border-right: 3px solid var(--stroke);
+}
+
+/* Polka dot pattern like the snow in the comic */
+.bar-fill::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle, #fff 20%, transparent 20%);
+  background-size: 12px 12px;
+  opacity: 0.15;
+}
+
+.messages-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* H2 style moved to hero section */
+
+.message-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.msg {
+  border: 3px solid var(--stroke);
+  background: #fff;
+  border-radius: 0px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  transition: var(--transition);
+}
+
+.msg:hover {
+  background: #fdfdfd;
+  transform: translateX(4px);
+  border-color: var(--doghouse-red);
+}
+
+.msg-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.msg-title {
+  font-family: 'Londrina Solid', cursive;
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.msg-body {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.letter-stamp {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  background: #fff;
+  border: 4px solid var(--stroke);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 5px 5px 0 var(--stroke);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.letter-stamp:not(.locked):hover {
+  transform: scale(1.1) rotate(5deg);
+  background: var(--bg-sky);
+  box-shadow: 8px 8px 0 var(--stroke);
+}
+
+.letter-stamp.open {
+  background: var(--card);
+  border-color: var(--doghouse-red);
+  transform: rotate(-3deg);
+}
+
+.letter-stamp.locked {
+  background: #eee;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0 var(--stroke);
+  transform: none;
+}
+
+.msg-meta {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 14px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+body.night-mode .sub {
+  color: #fff;
+}
+
+/* Ensure text inside white panels stays readable in night mode */
+body.night-mode .msg-title,
+body.night-mode .msg-body,
+body.night-mode .msg-meta,
+body.night-mode .num,
+body.night-mode .label,
+body.night-mode .progress-top span {
+  color: var(--ink);
+}
+
+body.night-mode .msg-title,
+body.night-mode .msg-meta {
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.tiny {
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 18px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+body.night-mode .footer {
+  color: #fff;
+}
+
+.particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: pop 1s cubic-bezier(0.12, 1, 0.3, 1) forwards;
+}
+
+/* Comic-style heart particles */
+.particle::before {
+  content: '❤';
+  color: var(--doghouse-red);
+  font-size: 24px;
+  font-weight: 900;
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x0), var(--y0)) scale(0.4) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x1), var(--y1)) scale(1.2) rotate(var(--r));
+  }
+}
+
+@media (max-width: 640px) {
+  .timer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .msg {
+    flex-direction: row; /* Keep button on the right */
+    align-items: flex-start; /* Align to top if text wraps */
+    padding: 16px;
+    gap: 12px;
+  }
+  .msg-left {
+    flex: 1;
+  }
+  .letter-stamp {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .wrap {
+    margin: 20px auto;
+  }
+}
